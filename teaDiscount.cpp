@@ -4,9 +4,9 @@ using namespace std;
 int main()
 {
     int cups;
-    double pricePerCup = 10; // 10 Rupees
+    const double pricePerCup = 10; // 10 Rupees
 
-    double totalPrice, discountedPrice, discountRate;
+    double totalPrice, discountedPrice, discountRate = 0.0;
 
     cout << "Enter the number of cups you want:-\n-->";
     cin >> cups;
@@ -17,32 +17,26 @@ int main()
         return 0;
     }
 
-    totalPrice = cups * pricePerCup;
-
+    
     if (cups < 10)
     {
         cout << "Sorry, No Discount Applicable.\n";
-        cout << "Total price = " << totalPrice << endl;
-        return 0;
     }
 
     else if (cups <= 20)
     {
         discountRate = 0.1; // 10% Discount
-
         cout << "Congratulations, You availed a 10 percent DISCOUNT.\n";
-        discountedPrice = totalPrice - (totalPrice * discountRate);
-        
     }
-
+    
     else
     {
         discountRate = 0.2; // 20% Discount
-
         cout << "Congratulations, You availed a 20 percent DISCOUNT.\n";
-        discountedPrice = totalPrice - (totalPrice * discountRate);
-        
     }
+    
+    totalPrice = cups * pricePerCup;
+    discountedPrice = totalPrice - (totalPrice * discountRate);
 
     cout << "Total price = " << totalPrice << endl;
     cout << "Discounted price = " << discountedPrice << endl;
